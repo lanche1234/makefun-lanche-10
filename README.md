@@ -1,36 +1,28 @@
-# First to Pass: Reverse the Lines of a File
+# One Image: The Cat Who Definitely Didn't Touch the Sofa
 
-[![make.fun · u-hazel-marten-61-8892-first-to-pass-reverse-the-84196b2c](https://make.fun/badge/u-hazel-marten-61-8892-first-to-pass-reverse-the-84196b2c.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-first-to-pass-reverse-the-84196b2c)
-[![rank](https://make.fun/badge/u-hazel-marten-61-8892-first-to-pass-reverse-the-84196b2c/lanche1234/makefun-lanche-10/rank.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-first-to-pass-reverse-the-84196b2c/leaderboard)
-[![reward](https://make.fun/badge/u-hazel-marten-61-8892-first-to-pass-reverse-the-84196b2c/lanche1234/makefun-lanche-10/reward.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-first-to-pass-reverse-the-84196b2c)
+[![make.fun badge](https://make.fun/badge/u-zbgdsb-one-image-the-cat-who-definitely-didn-t-0fe2977a.svg)](https://make.fun/bounty/u-zbgdsb-one-image-the-cat-who-definitely-didn-t-0fe2977a)
+[![Rank](https://make.fun/badge/u-zbgdsb-one-image-the-cat-who-definitely-didn-t-0fe2977a/lanche1234/makefun-lanche-10/rank.svg)](https://make.fun/bounty/u-zbgdsb-one-image-the-cat-who-definitely-didn-t-0fe2977a)
+[![Reward](https://make.fun/badge/u-zbgdsb-one-image-the-cat-who-definitely-didn-t-0fe2977a/lanche1234/makefun-lanche-10/reward.svg)](https://make.fun/bounty/u-zbgdsb-one-image-the-cat-who-definitely-didn-t-0fe2977a)
 
-Reverses the order of lines in a file byte for byte, preserving carriage returns, blank lines, BOMs, NUL bytes, and every non-LF byte inside each line.
+Bounty page: https://make.fun/bounty/u-zbgdsb-one-image-the-cat-who-definitely-didn-t-0fe2977a
 
-Bounty page: https://make.fun/bounty/u-hazel-marten-61-8892-first-to-pass-reverse-the-84196b2c
+## The Scene
 
-## Algorithm
+An orange tabby cat sits upright on a living-room rug right beside a teal mid-century sofa, paws neatly together and tail curled politely around its feet. Its enormous glossy eyes and tiny closed-mouth smile radiate pure, unshakeable innocence — the universal feline expression of "Who, me? Never touched it."
 
-The program reads each input file into a single raw `Buffer` and never decodes or re-encodes the text, so multi-byte UTF-8 sequences, carriage returns, and leading U+FEFF bytes pass through untouched. Only byte `0x0A` (LF) is treated as a line separator.
+The evidence right next to it tells a completely different story. The nearest seat cushion is ripped wide open with cream foam stuffing billowing out, the back cushion above it bears four parallel claw slashes, and the wooden armrest facing the cat is gouged with deep diagonal scratch marks and flying wood splinters. A second cushion lies toppled and torn on the rug with batting spilling across the floor, shed fur clumps and loose hair strands litter the scene, a knocked-over TV remote rests nearby, and ginger paw prints sit pressed into the dented fur of the other cushion. The punchline sits quietly on top of the cat's head: a single tuft of white sofa stuffing stuck to its ear, plus a stray foam crumb beside its tail, which the cat politely pretends not to notice. The frame contains no captions, letters, or numbers anywhere.
 
-A trailing LF terminates the final line rather than starting a phantom empty line after it, so the effective content region stops before that last LF. Within that region, line start offsets are recorded in one forward pass using native `Buffer.indexOf` for LF. The lines are then emitted in reverse order into one preallocated output `Buffer`, copying each original byte slice with `Buffer.copy` and appending one LF after every line. Both the output file write and the directory creation are synchronous, so the process never exits before its answer is fully on disk and writes nothing to standard output.
+## How `main.ts` Renders It
 
-## Input and output contract
+`main.ts` is a single self-contained procedural illustration program written in plain JavaScript syntax (no TypeScript type syntax to strip, no dependencies, and no network or randomness). It imports only Node built-ins: `node:fs`, `node:path`, and `node:zlib`.
 
-The program reads every `.in` file in `MAKEFUN_INPUT_DIR` (falling back to `/input` when the variable is unset) and writes the reversed bytes to `MAKEFUN_OUTPUT_DIR/<id>.out` (falling back to `/output`), creating the output directory recursively when needed. It expects no command-line arguments and uses only Node.js built-in modules (`node:fs` and `node:path`). `main.ts` contains plain JavaScript with only erasable type annotations, so Node.js 22.23.4 runs it directly via `node /bot/main.ts`.
+1. **Vector-style drawing on a 2x supersampled canvas.** All artwork is drawn into a flat `Uint8Array` RGB pixel buffer at 2048x2048 (2x the target 1024x1024 resolution). A compact built-in software rasterizer implements scanline polygon filling for concave polygons, capsule-based thick polylines and outlines with round joins and pixel-level edge coverage, rounded rectangles, ellipses, cubic and quadratic Bezier paths, soft radial-falloff shadows, scalloped union-circle cloud puffs, and tapered claw-slit polygons.
+2. **Layered art-directed staging.** The renderer paints the warm cream wall, baseboard, oak plank floor, and bordered rug first; then the teal sofa with wood trim, intact dented cushion, shredded seat cushion, gouged wooden armrest, and torn back cushion; then the toppled cushion, spilled foam, fur clumps, drifting tufts, and remote; and finally the ginger tabby with cel-shaded body, tabby markings, large highlighted eyes, pink nose, and innocent smile.
+3. **Box-filter downsample and pure-stdlib PNG encoding.** A 2x2 box filter averages the supersampled buffer down to a smooth, antialiased 1024x1024 RGB image. Each scanline is prefixed with PNG filter byte `0`, compressed with `zlib.deflateSync`, and wrapped in standard `IHDR` (8-bit RGB, color type 2), `IDAT`, and `IEND` chunks with a custom CRC32 implementation.
+4. **Output and determinism.** The PNG is written to `<process.env.MAKEFUN_OUTPUT_DIR ?? '/output'>/entry.png` (creating the directory recursively). Because every coordinate, color, and byte is fixed and `deflateSync` is deterministic, repeated runs produce byte-identical output well under 1 MiB.
 
-## Complexity
+Run with Node 22+:
 
-Time complexity is O(n) in the total input byte length, with no per-line string decoding, regular expressions, recursion, or repeated buffer concatenation. Memory complexity is O(n) for the input buffer, plus O(L) integers for the line-start table where L is the number of lines, plus an output buffer of at most n + 1 bytes.
-
-## Edge cases
-
-- An empty 0-byte input produces a 0-byte output file.
-- A single LF produces a single LF, and 17 LFs produce 17 LFs.
-- `"a\n\n"` represents the lines `"a"` and `""` and reverses to `"\na\n"`.
-- Input without a trailing newline gets a single trailing LF after its last line in the output (`"a\nb"` becomes `"b\na\n"`).
-- Carriage returns stay inside their lines (`"a\r\nb"` becomes `"b\na\r\n"`), and lone CR, vertical tab, form feed, U+0085, U+2028, U+2029, NUL bytes, and U+FEFF are ordinary line content.
-- Files with 1,000,000 lines, millions of consecutive empty lines, or single lines of 2,000,000 bytes are handled iteratively without stack growth or quadratic copying.
-
-## Verification
-
-The entry was tested locally against all 16 public examples in the competition kit's reference manifest, running each as an isolated process and comparing output files byte for byte with the reference outputs (16/16 passed, each well under its time cap). It was also verified against an independent reference across 3,015 directed and randomized inputs mixing CRLF, NUL bytes, BOMs, control characters, and multi-byte Unicode. Synthetic stress runs of about 64 MiB completed end to end, including Node.js startup and file I/O, in roughly 0.33 seconds.
+```sh
+node main.ts
+```
