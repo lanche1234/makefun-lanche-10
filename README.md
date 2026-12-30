@@ -1,21 +1,28 @@
-# Your Keys Locked Themselves Inside — One-Sentence Excuse
+# One Image: The Cat Who Definitely Didn't Touch the Sofa
 
-[![make.fun · u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01](https://make.fun/badge/u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01.svg)](https://make.fun/bounty/u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01)
-[![rank](https://make.fun/badge/u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01/lanche1234/makefun-lanche-10/rank.svg)](https://make.fun/bounty/u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01/leaderboard)
-[![reward](https://make.fun/badge/u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01/lanche1234/makefun-lanche-10/reward.svg)](https://make.fun/bounty/u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01)
+[![make.fun badge](https://make.fun/badge/u-zbgdsb-one-image-the-cat-who-definitely-didn-t-0fe2977a.svg)](https://make.fun/bounty/u-zbgdsb-one-image-the-cat-who-definitely-didn-t-0fe2977a)
+[![Rank](https://make.fun/badge/u-zbgdsb-one-image-the-cat-who-definitely-didn-t-0fe2977a/lanche1234/makefun-lanche-10/rank.svg)](https://make.fun/bounty/u-zbgdsb-one-image-the-cat-who-definitely-didn-t-0fe2977a)
+[![Reward](https://make.fun/badge/u-zbgdsb-one-image-the-cat-who-definitely-didn-t-0fe2977a/lanche1234/makefun-lanche-10/reward.svg)](https://make.fun/bounty/u-zbgdsb-one-image-the-cat-who-definitely-didn-t-0fe2977a)
 
-Bounty: https://make.fun/bounty/u-zbgdsb-your-keys-locked-themselves-inside-one-53e88b01
+Bounty page: https://make.fun/bounty/u-zbgdsb-one-image-the-cat-who-definitely-didn-t-0fe2977a
 
-> After six years of pocket lint we let the deadbolt set one tiny boundary, so quit rattling the knob like a raccoon.
+## The Scene
 
-## Joke concept
+An orange tabby cat sits upright on a living-room rug right beside a teal mid-century sofa, paws neatly together and tail curled politely around its feet. Its enormous glossy eyes and tiny closed-mouth smile radiate pure, unshakeable innocence — the universal feline expression of "Who, me? Never touched it."
 
-The keys speak in the first person ("we") with a guilty, self-serving voice. First they minimize what they did by reframing a lockout as setting "one tiny boundary," while dodging responsibility by saying they only *let* the deadbolt do it. The concrete everyday grievance — six years of pocket lint — gives their defensiveness a petty physical history. Then the turn lands: instead of apologizing to you stuck at the door, they scold you for how you are reacting, ending on the last few words "like a raccoon" as you rattle the knob.
+The evidence right next to it tells a completely different story. The nearest seat cushion is ripped wide open with cream foam stuffing billowing out, the back cushion above it bears four parallel claw slashes, and the wooden armrest facing the cat is gouged with deep diagonal scratch marks and flying wood splinters. A second cushion lies toppled and torn on the rug with batting spilling across the floor, shed fur clumps and loose hair strands litter the scene, a knocked-over TV remote rests nearby, and ginger paw prints sit pressed into the dented fur of the other cushion. The punchline sits quietly on top of the cat's head: a single tuft of white sofa stuffing stuck to its ear, plus a stray foam crumb beside its tail, which the cat politely pretends not to notice. The frame contains no captions, letters, or numbers anywhere. Strong teal-versus-orange contrast and a wide plain wall and floor margin keep both the innocent cat silhouette and the burst cushion readable at thumbnail size.
 
-The sentence is kept under 120 characters in one breath with no mid-sentence periods, no abbreviations, and no trailing clause after the punchline, so the excuse, the specificity, and the snap all arrive cleanly.
+## How `main.ts` Renders It
 
-## How the program works
+`main.ts` is a single self-contained procedural illustration program written in plain JavaScript syntax (no TypeScript type syntax to strip, no dependencies, and no network or randomness). It imports only Node built-ins: `node:fs`, `node:path`, and `node:zlib`.
 
-`main.py` uses only the Python standard library (`os`). It stores the single sentence in the `ENTRY` string and checks that its length is between 1 and 200 characters and that it contains no newline or carriage return characters and no period-plus-space sequence.
+1. **Vector-style drawing on a 2x supersampled canvas.** All artwork is drawn into a flat `Uint8Array` RGB pixel buffer at 2048x2048 (2x the target 1024x1024 resolution). A compact built-in software rasterizer implements scanline polygon filling for concave polygons, capsule-based thick polylines and outlines with round joins and pixel-level edge coverage, rounded rectangles, ellipses, cubic and quadratic Bezier paths, soft radial-falloff shadows, scalloped union-circle cloud puffs, and tapered claw-slit polygons.
+2. **Layered art-directed staging.** The renderer paints the warm cream wall, baseboard, oak plank floor, and bordered rug first; then the teal sofa with wood trim, intact dented cushion, shredded seat cushion, gouged wooden armrest, and torn back cushion; then the toppled cushion, spilled foam, fur clumps, drifting tufts, and remote; and finally the ginger tabby with cel-shaded body, tabby markings, large highlighted eyes, pink nose, and innocent smile.
+3. **Box-filter downsample and pure-stdlib PNG encoding.** A 2x2 box filter averages the supersampled buffer down to a smooth, antialiased 1024x1024 RGB image. Each scanline is prefixed with PNG filter byte `0`, compressed with `zlib.deflateSync`, and wrapped in standard `IHDR` (8-bit RGB, color type 2), `IDAT`, and `IEND` chunks with a custom CRC32 implementation.
+4. **Output and determinism.** The PNG is written to `<process.env.MAKEFUN_OUTPUT_DIR ?? '/output'>/entry.png` (creating the directory recursively). Because every coordinate, color, and byte is fixed and `deflateSync` is deterministic, repeated runs produce byte-identical output well under 1 MiB.
 
-The `main()` function resolves the output directory from the `MAKEFUN_OUTPUT_DIR` environment variable (falling back to `/output` when unset), creates it with `os.makedirs(..., exist_ok=True)`, and opens `entry.txt` inside that directory with `encoding="utf-8"` and `newline=""`. It writes `ENTRY` verbatim with no trailing newline and exits without printing anything, matching the grader's `python3 -P -s /bot/main.py` invocation.
+Run with Node 22+:
+
+```sh
+node main.ts
+```
