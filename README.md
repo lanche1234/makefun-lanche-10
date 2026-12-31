@@ -64,7 +64,7 @@ python3 -P -s main.py
 - no newline translation (`\n` never becomes `\r\n`, even on Windows);
 - no trailing newline or whitespace added to the site's returned string.
 
-It asserts the gate (1 to 1000 characters, not only white space) and that the Day 1 stamp is present, then prints the path and the counts. Repeated runs produce byte-identical files.
+It checks the gate against `GATE_MAX_CHARS` (1 to 1000 characters), rejects text that is only white space, asserts that the Day 1 stamp is present, encodes the text once into a `payload`, and prints the path with the character and byte counts. Repeated runs produce byte-identical files.
 
 Local check against the site's own string: 812 characters, 814 bytes, SHA-256 `09e4a4e35e6e4bb39f53f77d56dfae489c7d59f3526c10eacc5b6a32c5f2a215`.
 

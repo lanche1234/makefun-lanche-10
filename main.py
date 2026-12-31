@@ -38,13 +38,16 @@ Not finished: day 2 of 3 is next."""
 
 STAMP = "Day 1, NEST."
 
+# The entry gate for this bounty: UTF-8 text of 1 to 1000 characters.
+GATE_MAX_CHARS = 1000
+
 
 def main() -> None:
     text = THE_BUILD
 
     # Gate: UTF-8 text of 1 to 1000 characters, not only white space.
-    if not (1 <= len(text) <= 1000):
-        raise ValueError(f"entry text must be 1..1000 characters, got {len(text)}")
+    if not (1 <= len(text) <= GATE_MAX_CHARS):
+        raise ValueError(f"entry text must be 1..{GATE_MAX_CHARS} characters, got {len(text)}")
     if not text.strip():
         raise ValueError("entry text is only white space")
     if STAMP not in text:
@@ -55,9 +58,10 @@ def main() -> None:
     out_path = out_dir / "entry.txt"
 
     # write_bytes: UTF-8, no newline translation, no BOM, no added trailing newline.
-    out_path.write_bytes(text.encode("utf-8"))
+    payload = text.encode("utf-8")
+    out_path.write_bytes(payload)
 
-    print(f"entry written: {out_path} ({len(text)} characters, {len(text.encode('utf-8'))} bytes)")
+    print(f"entry written: {out_path} ({len(text)} characters, {len(payload)} bytes)")
 
 
 if __name__ == "__main__":
